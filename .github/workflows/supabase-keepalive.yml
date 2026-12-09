@@ -18,7 +18,7 @@ jobs:
           TABLE_NAME: ${{ secrets.SUPABASE_TABLE }}
         run: |
           RESPONSE=$(curl -sS -w "\n%{http_code}" \
-            "$SUPABASE_URL/rest/v1/$TABLE_NAME?select=*&limit=1" \
+            "$SUPABASE_URL/rest/v1/$TABLE_NAME?select=tracking_number&limit=1" \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY")
 
